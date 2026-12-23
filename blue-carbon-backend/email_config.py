@@ -9,8 +9,8 @@ USE_TLS = True
 # Email Credentials
 # For Gmail, use an "App Password" instead of your regular password
 # Generate App Password: Google Account > Security > 2-Step Verification > App passwords
-SENDER_EMAIL = "prabhdeep1701@gmail.com"  # Replace with your actual email
-SENDER_PASSWORD = "***REMOVED***"  # Replace with your app password
+SENDER_EMAIL = ""  # set SENDER_EMAIL in .env
+SENDER_PASSWORD = ""  # set SENDER_PASSWORD in .env (a Gmail app password)
 SENDER_NAME = "Team Zylose"
 
 # Frontend URLs (update these if your app runs on different ports/domains)
