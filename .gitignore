@@ -518,3 +518,6 @@ temp_*.py
 !jsconfig.json
 !tsconfig.json
 !tailwind.config.js
+# Dependencies and virtualenvs
+node_modules/
+blue-carbon-backend/prabh/

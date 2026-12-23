@@ -1,13 +1,14 @@
 import os
 
+try:  # read blue-carbon-backend/.env if python-dotenv is installed
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
+
 # Blockchain config
 RPC_URL = "http://127.0.0.1:8545"
-PRIVATE_KEY = os.getenv("PRIVATE_KEY")
-
-# Default to Hardhat private key if not set
-if not PRIVATE_KEY:
-    PRIVATE_KEY = "***REMOVED***"  
-
+PRIVATE_KEY = os.getenv("PRIVATE_KEY", "")  # set in .env; see .env.example
 CONTRACT_ADDRESS = "0x5FbDB2315678afecb367f032d93F642f64180aa3"  # Update after deploy
 CONTRACT_ABI_PATH = "contracts/BlueCarbonRegistry.json"
 

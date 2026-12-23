@@ -8,6 +8,11 @@ from hexbytes import HexBytes
 from web3 import Web3
 import json
 import os
+try:  # read blue-carbon-backend/.env if python-dotenv is installed
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
 import numpy as np
 import hashlib
 import logging
@@ -81,8 +86,12 @@ registry = w3.eth.contract(address=Web3.to_checksum_address(REGISTRY_ADDRESS), a
 token = w3.eth.contract(address=Web3.to_checksum_address(TOKEN_ADDRESS), abi=token_abi)
 
 # ---------------- Owner Setup ----------------
-DEFAULT_HARDHAT_KEY = "***REMOVED***"
-OWNER_KEY = os.getenv("PRIVATE_KEY", DEFAULT_HARDHAT_KEY)
+OWNER_KEY = os.getenv("PRIVATE_KEY", "")
+if not OWNER_KEY:
+    raise RuntimeError(
+        "PRIVATE_KEY is not set. Copy .env.example to .env and paste the private key of "
+        "account #0 printed by `npx hardhat node` (local development only)."
+    )
 if not OWNER_KEY.startswith("0x"):
     OWNER_KEY = "0x" + OWNER_KEY
 
